@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FSTT ISTN SCIENCE - SINTA LEVEL 2</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0b1f3a;
+  --secondary:#1e3a8a;
+  --gold:#d4af37;
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --text:#111;
+}
+
+body.dark{
+  --bg:#0b1f3a;
+  --card:#132645;
+  --text:#fff;
+}
+
+body{
+  margin:0;
+  font-family:Poppins, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:0.3s;
+}
+
+nav{
+  position:sticky;
+  top:0;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  padding:15px;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:999;
+}
+
+nav a{
+  color:white;
+  margin:0 10px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.hero{
+  text-align:center;
+  padding:60px 20px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+}
+
+.hero h1{
+  font-size:32px;
+  margin:10px 0;
+}
+
+.btn{
+  padding:10px 20px;
+  background:var(--gold);
+  color:black;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.container{
+  padding:20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:15px;
+}
+
+.card{
+  background:var(--card);
+  padding:15px;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.badge{
+  display:inline-block;
+  padding:5px 10px;
+  background:var(--gold);
+  color:black;
+  border-radius:6px;
+  font-size:12px;
+}
+
+input,select{
+  padding:10px;
+  width:100%;
+  margin:5px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+.topbtn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  padding:10px;
+  background:var(--gold);
+  border:none;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.section-title{
+  font-size:22px;
+  margin:20px 0;
+}
+
+.warning{
+  background:#fff3cd;
+  padding:15px;
+  border-left:5px solid orange;
+  margin:10px 0;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:var(--primary);
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div><b>FSTT ISTN SCIENCE</b></div>
+<div>
+<a href="#tentang">Tentang</a>
+<a href="#jurnal">Jurnal</a>
+<a href="#edukasi">Edukasi</a>
+<a href="#tips">Tips</a>
+<a href="#kontak">Kontak</a>
+<button onclick="toggleDark()" class="btn">Mode</button>
+</div>
+</nav>
+
+<div class="hero">
+<h1>FSTT ISTN SCIENCE</h1>
+<h3>Edukasi Publikasi Ilmiah: SINTA LEVEL 2</h3>
+<p>Hasil Karya PKL SMK AL-MUHTADIN</p>
+<p>Labkom FSTT ISTN - Pembimbing: Riadi Marta Dinata</p>
+<br>
+<button class="btn" onclick="document.getElementById('jurnal').scrollIntoView()">Lihat Daftar Jurnal</button>
+</div>
+
+<div class="container" id="tentang">
+<h2 class="section-title">Tentang Program</h2>
+<p>Website ini dibuat sebagai media edukasi PKL untuk membantu memahami pemilihan jurnal ilmiah berdasarkan scope, APC, dan akreditasi SINTA. Website ini bukan sumber resmi publikasi.</p>
+</div>
+
+<div class="container" id="jurnal">
+<h2 class="section-title">Daftar Jurnal SINTA Level 2 (Edukasi)</h2>
+
+<input type="text" id="search" placeholder="Cari jurnal...">
+<select id="filter">
+<option value="all">Semua</option>
+<option value="informatika">Informatika</option>
+<option value="teknik">Teknik</option>
+<option value="sains">Sains</option>
+<option value="pendidikan">Pendidikan</option>
+</select>
+
+<div class="grid" id="journalList">
+
+<!-- EMITTER -->
+<div class="card" data-category="teknik">
+<h3>EMITTER International Journal of Engineering Technology</h3>
+<span class="badge">Teknik</span>
+<p><b>APC:</b> Rp 0 (Gratis)</p>
+<p><b>Scope:</b> Vehicle, Energy, Mechatronics, Automotive, Engineering</p>
+<a href="https://emitter.pens.ac.id/index.php/emitter" target="_blank">Kunjungi Jurnal</a>
+<p><small>Periksa kembali sebelum submit.</small></p>
+</div>
+
+<!-- IJCCS -->
+<div class="card" data-category="informatika">
+<h3>IJCCS UGM</h3>
+<span class="badge">Informatika</span>
+<p><b>APC:</b> Gratis</p>
+<p><b>Scope:</b> AI, ML, Data Science, IoT, Software Engineering</p>
+<a href="https://journal.ugm.ac.id/ijccs" target="_blank">Kunjungi Jurnal</a>
+</div>
+
+<!-- JTK -->
+<div class="card" data-category="pendidikan">
+<h3>Jurnal Tadris Kimiya</h3>
+<span class="badge">Pendidikan</span>
+<p><b>APC:</b> Gratis</p>
+<p><b>Scope:</b> Chemistry Education, STEM, Curriculum</p>
+<a href="https://journal.uinsgd.ac.id/index.php/tadris-kimiya/index" target="_blank">Kunjungi Jurnal</a>
+</div>
+
+<!-- VOICE -->
+<div class="card" data-category="informatika">
+<h3>VOICE Journal</h3>
+<span class="badge">Informatika</span>
+<p><b>APC:</b> Rp 2.500.000</p>
+<p><b>Scope:</b> Vocational, Informatics, Computer Education</p>
+<a href="https://ejournal.abcollab.id/index.php/VOICE" target="_blank">Kunjungi Jurnal</a>
+</div>
+
+<!-- AGROINTEK -->
+<div class="card" data-category="sains">
+<h3>Agrointek</h3>
+<span class="badge">Sains Terapan</span>
+<p><b>APC:</b> Rp 0</p>
+<p><b>Scope:</b> Food Engineering, Agroindustry, Optimization</p>
+<a href="https://journal.trunojoyo.ac.id/agrointek/index" target="_blank">Kunjungi Jurnal</a>
+</div>
+
+<!-- JKPK -->
+<div class="card" data-category="pendidikan">
+<h3>JKPK</h3>
+<span class="badge">Pendidikan</span>
+<p><b>APC:</b> Rp 300.000 (setelah review)</p>
+<p><b>Scope:</b> Chemistry Education, Biochemistry, Organic</p>
+<a href="https://jurnal.uns.ac.id/jkpk" target="_blank">Kunjungi Jurnal</a>
+</div>
+
+<!-- BAWAL -->
+<div class="card" data-category="sains">
+<h3>BAWAL - Perikanan Tangkap</h3>
+<span class="badge">Sains</span>
+<p><b>APC:</b> Tidak ditemukan secara eksplisit</p>
+<p><b>Scope:</b> Fisheries, Marine Biology</p>
+<a href="https://ejournal-balitbang.kkp.go.id/index.php/bawal/index" target="_blank">Kunjungi Jurnal</a>
+</div>
+
+<!-- JPPI -->
+<div class="card" data-category="sains">
+<h3>Jurnal Penelitian Perikanan Indonesia</h3>
+<span class="badge">Sains</span>
+<p><b>APC:</b> Perlu verifikasi</p>
+<p><b>Scope:</b> Fisheries Research, Aquatic Resources</p>
+<a href="https://ejournal-balitbang.kkp.go.id/index.php/jppi/index" target="_blank">Kunjungi Jurnal</a>
+</div>
+
+<!-- GIZI -->
+<div class="card" data-category="sains">
+<h3>Penelitian Gizi dan Makanan</h3>
+<span class="badge">Sains</span>
+<p><b>APC:</b> Gratis</p>
+<p><b>Scope:</b> Gizi, Kesehatan, Keperawatan</p>
+<a href="https://library.poltekkesbandung.ac.id/node/476" target="_blank">Kunjungi Jurnal</a>
+</div>
+
+</div>
+</div>
+
+<div class="container" id="edukasi">
+<h2 class="section-title">Edukasi APC & Scope</h2>
+<p><b>APC</b> adalah biaya publikasi artikel ilmiah. Tidak semua jurnal mengenakan biaya.</p>
+<p><b>Scope</b> adalah bidang keilmuan yang diterima jurnal.</p>
+
+<div class="warning">
+⚠ Informasi APC, scope, dan akreditasi dapat berubah sewaktu-waktu. Wajib verifikasi di website resmi jurnal dan SINTA sebelum submit.
+</div>
+</div>
+
+<div class="container" id="tips">
+<h2 class="section-title">Tips Submit Artikel</h2>
+<ul>
+<li>Pastikan topik sesuai scope jurnal</li>
+<li>Baca template jurnal</li>
+<li>Cek APC di website resmi</li>
+<li>Hindari jurnal predator</li>
+<li>Jangan submit ke banyak jurnal sekaligus</li>
+</ul>
+</div>
+
+<footer id="kontak">
+<p>© 2026 FSTT ISTN SCIENCE — Karya PKL SMK AL-MUHTADIN</p>
+<p>Pembimbing: Riadi Marta Dinata</p>
+</footer>
+
+<button class="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const search = document.getElementById("search");
+const filter = document.getElementById("filter");
+const cards = document.querySelectorAll(".card");
+
+function filterJurnal(){
+  let keyword = search.value.toLowerCase();
+  let kategori = filter.value;
+
+  cards.forEach(card=>{
+    let text = card.innerText.toLowerCase();
+    let matchText = text.includes(keyword);
+    let matchCat = kategori==="all" || card.dataset.category===kategori;
+
+    card.style.display = (matchText && matchCat) ? "block":"none";
+  });
+}
+
+search.addEventListener("input",filterJurnal);
+filter.addEventListener("change",filterJurnal);
+
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
